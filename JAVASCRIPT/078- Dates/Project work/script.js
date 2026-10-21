@@ -1,0 +1,17 @@
+const form = document.querySelector("form")
+const input =document.querySelector(".calculate-input")
+const utcTime= document.querySelector('.utc span')
+const localTime= document.querySelector('.local span')
+const isoTime= document.querySelector('.iso span')
+
+form.addEventListener('submit',(e) =>{
+    e.preventDefault()
+    const timestamp = Number(input.value)
+    const date = new Date(timestamp)
+    // console.log(date.toLocaleString('en-GB',{dateStyle:"full",timeStyle:"full"}))
+    console.log(date.toUTCString('en-GB',{dateStyle:"full",timeStyle:"full"}))
+    console.log(date.toUTCString('en-GB',{timeZone:''}))
+    localTime.textContent = date.toLocaleString('en-GB',{dateStyle:"full",timeStyle:"full"})
+    utcTime.textContent = date.toUTCString()
+    isoTime.textContent = date.toISOString()
+})

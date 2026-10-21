@@ -1,0 +1,27 @@
+form{
+    display:flex;
+    flex-direction: column;
+    gap:18px;
+}
+.calculate-input{
+    max-width: 400px;
+}
+
+.calculate-btn{
+    max-width:100px;
+    border-radius: 4px;
+    border:none;
+    background-color:rgb(83, 153, 232);
+    padding: 8px 0px;
+    box-shadow: 0px 0px 1px 1px rgba(0, 0, 0, 0.466);
+    cursor:pointer;
+}
+
+/* Age comparison CSS */
+
+.user1{
+max-width: 400px;
+}
+.user2{
+    max-width: 400px;
+}
