@@ -1,0 +1,14 @@
+# Ignore node_modules in every folder
+**/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
