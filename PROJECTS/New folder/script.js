@@ -5,9 +5,7 @@ const themeChange = document.querySelector('.theme-mode')
 let allCountries = []
 
 // Home page
-fetch("https://api.restcountries.com/countries/v5?limit=100&offset=1", {
-	headers: { Authorization: "Bearer rc_live_fc16a793c3004b40bee6e3a6e5d16ccb" },
-})
+fetch("/api/countries")
 	.then((response) => response.json())
 	.then((data) => {
         allCountries = data.data.objects
@@ -16,8 +14,7 @@ fetch("https://api.restcountries.com/countries/v5?limit=100&offset=1", {
 
 //Region Filter functionality
 filterByRegion.addEventListener("change", (e) => {
-    fetch(`https://api.restcountries.com/countries/v5?region=${e.target.value}&pretty=1`,
-    { headers: { 'Authorization': 'Bearer rc_live_fc16a793c3004b40bee6e3a6e5d16ccb' }})
+    fetch(`/api/countries?region=${encodeURIComponent(e.target.value)}`)
     .then((res)=>res.json())
     .then((data) => renderCountries(data.data.objects))
 });

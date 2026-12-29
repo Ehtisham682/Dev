@@ -13,9 +13,7 @@ const currencies = document.querySelector(".currencies");
 const languages = document.querySelector(".languages");
 const borderCountries = document.querySelector('.border')
 
-fetch(`https://api.restcountries.com/countries/v5/names.common?q=${myParam}`, {
-	headers: { Authorization: "Bearer rc_live_fc16a793c3004b40bee6e3a6e5d16ccb" },
-})
+fetch(`/api/countries?name=${encodeURIComponent(myParam)}`)
 	.then((res) => res.json())
 	.then((data) => {
 		const info = data.data.objects?.[0];
@@ -50,8 +48,7 @@ fetch(`https://api.restcountries.com/countries/v5/names.common?q=${myParam}`, {
 			
 		}
 		info.borders.forEach((border)=>{
-			fetch(`https://api.restcountries.com/countries/v5/codes.alpha_3/${border}?response_fields=names.common,codes.alpha_3`,
-				{ headers: { 'Authorization': 'Bearer rc_live_fc16a793c3004b40bee6e3a6e5d16ccb' } })
+			fetch(`/api/countries?code=${border}`)
 				.then((response) => response.json())
 				.then((data) => {
 					const borderCountry = document.createElement('a')
